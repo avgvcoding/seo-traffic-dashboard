@@ -7,6 +7,12 @@ updates:
     groups:
       python:
         update-types: [minor, patch]
+    ignore:
+      # pandas 3 is untested; see pyproject.toml.
+      - dependency-name: pandas
+        update-types: ["version-update:semver-major"]
+      - dependency-name: pandas-stubs
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: pre-commit
     directory: /
     schedule:

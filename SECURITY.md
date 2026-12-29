@@ -44,7 +44,11 @@ on the password alone to expose the app to the internet.
 
 ## Automated scanning
 
-GitHub Actions runs a dependency audit and a gitleaks secret scan on every branch push and on pull
+GitHub secret scanning with push protection and Dependabot alerts are on. The workflows below are
+defined but GitHub Actions is currently turned off for this repository, so run
+`uv run python scripts/check.py`, which includes the dependency audit, before each push.
+
+When it is turned on, GitHub Actions runs a dependency audit and a gitleaks secret scan on every branch push and on pull
 requests, and CodeQL analyses the Python code and the workflows (also weekly).
 
 ## Known advisory
