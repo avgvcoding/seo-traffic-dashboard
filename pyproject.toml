@@ -8,7 +8,7 @@ requires-python = ">=3.12"
 dependencies = [
     "numpy>=2.4.2",
     # pandas 3 is untested, and the type stubs below match 2.3.
-    "pandas>=2.3.3,<3",
+    "pandas>=2.3.3,<4",
     "plotly>=7.3.0",
     "streamlit>=1.69.0",
 ]
