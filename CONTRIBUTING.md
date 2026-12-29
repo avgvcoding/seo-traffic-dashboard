@@ -37,8 +37,7 @@ uv run python -m pip_audit --ignore-vuln CVE-2026-137940
 
 The tests fail below 90% coverage (lines and branches). `pip_audit` needs network access.
 
-**GitHub Actions is currently turned off for this repository**, so the local command above is the
-gate. When it is turned on, CI runs the same checks on Ubuntu and Windows with Python 3.12, 3.13 and 3.14, on every push and
+CI runs the same checks on Ubuntu and Windows with Python 3.12, 3.13 and 3.14, on every push and
 pull request (a pull request from a branch of this repository is covered by its push), and uploads
 a coverage report for each combination. It also scans the history for secrets with gitleaks, and
 CodeQL runs in a separate workflow; neither is part of `scripts/check.py`.

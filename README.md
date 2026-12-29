@@ -1,5 +1,7 @@
 # SEO Traffic Dashboard
 
+[![CI](https://github.com/avgvcoding/seo-traffic-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/avgvcoding/seo-traffic-dashboard/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/avgvcoding/seo-traffic-dashboard/actions/workflows/codeql.yml/badge.svg)](https://github.com/avgvcoding/seo-traffic-dashboard/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.12 | 3.13 | 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue.svg)
 
@@ -44,7 +46,7 @@ Traffic is up overall, yet one page lost much of its CTR, which the totals alone
 ## Setup and run
 
 You need [Git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/). Python 3.12 or newer is
-required, and a checkout uses 3.12 by default (`.python-version`).
+required; CI tests 3.12, 3.13 and 3.14, and a checkout uses 3.12 by default (`.python-version`).
 uv downloads it if needed.
 
 ```sh
@@ -146,9 +148,6 @@ The tests are split by scope, and each folder can be run on its own:
 | `tests/unit` | One module at a time: loading, metrics, drops, groups, insights | `uv run python -m pytest tests/unit` |
 | `tests/integration` | Zip to insights, the service layer, SQLite checks and reconciliation | `uv run python -m pytest tests/integration` |
 | `tests/e2e` | The rendered dashboard, and a real Streamlit server answering requests | `uv run python -m pytest tests/e2e` |
-
-The same checks are defined as GitHub Actions workflows in `.github/workflows`. Actions is currently
-turned off for this repository, so run the command above before each push.
 
 See [Contributing](CONTRIBUTING.md) for the individual commands.
 
