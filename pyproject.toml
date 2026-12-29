@@ -1,0 +1,86 @@
+[project]
+name = "gsc-dashboard"
+version = "1.0.0"
+description = "Dashboard comparing two Google Search Console exports"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.4.2",
+    # pandas 3 is untested, and the type stubs below match 2.3.
+    "pandas>=2.3.3,<3",
+    "plotly>=7.3.0",
+    "streamlit>=1.69.0",
+]
+
+[project.scripts]
+gsc-dashboard = "gsc.cli:main"
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gsc"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S", "N", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S603"]
+"src/gsc/sample_data.py" = ["S311"]
+
+[tool.sqlfluff.core]
+dialect = "sqlite"
+templater = "placeholder"
+max_line_length = 100
+
+# ctr_drops.sql takes named parameters such as :min_impressions.
+[tool.sqlfluff.templater.placeholder]
+param_style = "colon"
+min_impressions = "100"
+source = "'pages'"
+
+# "date" and "query" are the column names the Search Console export uses.
+[tool.sqlfluff.rules.references.keywords]
+ignore_words = "date,query"
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["plotly.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+source = ["gsc"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "pandas-stubs>=2.3.3,<3",  # same minor line as pandas
+    "pip-audit>=2.10.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+    "sqlfluff>=4.6.1",
+]
+
+[tool.uv]
+# mypy's compiled build is blocked by some Windows Application Control policies.
+no-binary-package = ["mypy"]

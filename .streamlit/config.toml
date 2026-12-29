@@ -1,0 +1,11 @@
+[server]
+# Listen on this computer only.
+address = "127.0.0.1"
+maxUploadSize = 5
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# Show visitors no exception text or traceback; both still reach the server log.
+showErrorDetails = "none"
